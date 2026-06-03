@@ -64,6 +64,13 @@ FRAME_RATE = get_fps(INPUT)
 SKIP_FRAMES = 1
 SIFT_MATCHING = True
 
+# When True, compute a per-frame SuperGlue homography (source -> leaked) and
+# project each saved keypoint into the leaked frame before extracting its
+# patch. When False, crop patches directly at the saved coords (assumes the
+# leaked video is pixel-aligned with the source). SKIP_FRAMES controls how
+# often the homography is recomputed.
+SUPERGLUE_MATCHING = True
+
 
 def ss_corr_threshold(N, k=4):
     """
